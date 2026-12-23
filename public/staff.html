@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Staff portal | Euro Nurture School</title>
+ <link rel="stylesheet" href="styles.css">
+ <link rel="stylesheet" href="theme.css">
+ <link rel="stylesheet" href="staff.css">
+ <script src="staff.js" defer></script>
+</head>
+<body>
+ <header class="site-header">
+  <div class="container portal-header">
+   <a class="brand" href="/"><img src="assets/logo.webp" alt=""><strong>Euro Nurture School</strong></a>
+   <div id="account" hidden><span id="staff-name"></span> <button class="quiet" id="logout">Sign out</button></div>
+  </div>
+ </header>
+ <main class="container portal">
+  <h1>Staff portal</h1>
+  <p id="feedback" role="status" aria-live="polite"></p>
+  <form id="login" class="panel narrow" method="post">
+   <h2>Sign in</h2>
+   <label>Username<input name="username" autocomplete="username" required maxlength="40"></label>
+   <label>Password<input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+   <button class="btn btn-blue">Sign in</button>
+  </form>
+  <section id="workspace" hidden>
+   <nav id="portal-nav" aria-label="Staff portal">
+    <button class="quiet" data-panel="overview" hidden>Owner dashboard</button>
+    <button class="quiet" data-panel="admissions">Admissions</button>
+    <button class="quiet" data-panel="team" hidden>Staff management</button>
+    <button class="quiet" data-panel="password">Change password</button>
+   </nav>
+   <section id="overview" hidden>
+    <h2>Owner dashboard</h2>
+    <div id="metrics"></div>
+    <div class="panel"><h3>Enquiries by class</h3>
+     <table><thead><tr><th scope="col">Class</th><th scope="col">Enquiries</th><th scope="col">Admitted</th></tr></thead><tbody id="grades"></tbody></table>
+    </div>
+   </section>
+   <section id="admissions" hidden>
+    <div class="panel-heading"><h2>Admissions follow-up</h2><button id="refresh" class="quiet">Refresh</button></div>
+    <details class="panel" id="new-enquiry">
+     <summary>Add enquiry</summary>
+     <form id="manual" method="post">
+      <div class="portal-grid">
+       <label>Source<select name="source" required><option value="">Choose source</option><option>Phone</option><option>WhatsApp</option><option>Walk-in</option></select></label>
+       <label>Parent or guardian<input name="parent" maxlength="100" required></label>
+       <label>Phone<input name="phone" type="tel" required maxlength="18"></label>
+       <label>Email<input name="email" type="email" maxlength="254"></label>
+       <label>Class<select name="grade" data-grades></select></label>
+      </div>
+      <label>Enquiry details<textarea name="message" maxlength="2000" rows="2"></textarea></label>
+      <button class="btn btn-blue">Save enquiry</button>
+     </form>
+    </details>
+    <div class="portal-grid">
+     <label>Find an enquiry<input id="search" type="search" placeholder="Parent name, phone or class"></label>
+     <label>Status<select id="stage-filter" data-stages></select></label>
+    </div>
+    <p id="enquiry-count"></p>
+    <div id="enquiry-list"></div>
+   </section>
+   <section id="team" hidden>
+    <h2>Staff management</h2>
+    <details class="panel" id="new-staff">
+     <summary>Add staff member</summary>
+     <form id="add-staff" method="post">
+      <div class="portal-grid">
+       <label>Full name<input name="name" required maxlength="100"></label>
+       <label>Username<input name="username" required minlength="3" maxlength="40" pattern="[a-zA-Z0-9._\-]+" autocomplete="off"></label>
+       <label>Role<select name="role" data-roles></select></label>
+       <label>Temporary password<input name="password" type="password" required minlength="14" maxlength="128" autocomplete="new-password"></label>
+      </div>
+      <button class="btn btn-blue">Create account</button>
+     </form>
+    </details>
+    <div id="staff-list"></div>
+   </section>
+   <section id="password" hidden>
+    <h2>Change password</h2>
+    <form id="change-password" class="panel narrow" method="post">
+     <label>Current password<input name="current" type="password" required maxlength="128" autocomplete="current-password"></label>
+     <label>New password (at least 14 characters)<input name="password" type="password" required minlength="14" maxlength="128" autocomplete="new-password"></label>
+     <button class="btn btn-blue">Save password</button>
+    </form>
+   </section>
+  </section>
+ </main>
+ <template id="enquiry-template">
+  <article class="panel">
+   <div class="panel-heading"><h3></h3><span class="badge"></span></div>
+   <p class="enquiry-meta"></p>
+   <p class="enquiry-message"></p>
+   <form method="post">
+    <div class="portal-grid">
+     <label>Status<select name="stage"></select></label>
+     <label data-date-label>Follow-up date <input name="followup_date" type="date"></label>
+     <label>Assigned to<select name="assigned_to"></select></label>
+    </div>
+    <label>Latest follow-up note<textarea name="last_note" rows="2" maxlength="2000"></textarea></label>
+    <p class="updated"></p>
+    <button class="btn btn-blue">Save follow-up</button>
+   </form>
+  </article>
+ </template>
+ <template id="staff-template">
+  <article class="panel">
+   <div class="panel-heading"><h3></h3><span class="badge"></span></div>
+   <form method="post">
+    <div class="portal-grid">
+     <label>Full name<input name="name" maxlength="100" required></label>
+     <label>Role<select name="role"></select></label>
+     <label>Account status<select name="active"><option value="1">Active</option><option value="0">Deactivated</option></select></label>
+     <label>New temporary password<input name="password" type="password" minlength="14" maxlength="128" autocomplete="new-password"></label>
+    </div>
+    <button class="btn btn-blue">Save account</button>
+   </form>
+  </article>
+ </template>
+</body>
+</html>
