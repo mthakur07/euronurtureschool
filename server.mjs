@@ -72,8 +72,9 @@ export async function createApp(preview, credential) {
   }
   dispose = () => db.close()
  } else {
-  if (!env.MYSQL_URL?.startsWith('mysql://')) throw Error('Configure MYSQL_URL')
-  const pool = mysql.createPool(env.MYSQL_URL)
+  const databaseUrl = env.MYSQL_URL || env.DATABASE_URL
+  if (!databaseUrl?.startsWith('mysql://')) throw Error('Configure MYSQL_URL or DATABASE_URL')
+  const pool = mysql.createPool(databaseUrl)
   execute = async (sql, args = []) => (await pool.execute(sql, args))[0]
   dispose = () => pool.end()
  }
@@ -262,8 +263,7 @@ export async function createApp(preview, credential) {
  return app
 }
 
-if (import.meta.main) {
- const preview = process.argv.includes('--preview')
+export async function start(preview = false) {
  if (preview && env.NODE_ENV === 'production') throw Error('Preview is local only')
  let credential = env.STAFF_HASH
  if (preview) {
@@ -274,5 +274,11 @@ if (import.meta.main) {
   console.log('Use fictional data only. Data disappears on restart.')
  }
  const app = await createApp(preview,credential)
- app.listen(Number(env.PORT || 3000),'127.0.0.1',() => console.log('Listening on http://127.0.0.1:' + (env.PORT || 3000)))
+ const port = Number(env.PORT || 3000)
+ const host = preview ? '127.0.0.1' : env.HOST || (env.NODE_ENV === 'production' ? '0.0.0.0' : '127.0.0.1')
+ return app.listen(port,host,() => console.log('Listening on ' + host + ':' + port))
+}
+
+if (import.meta.main) {
+ await start(process.argv.includes('--preview'))
 }

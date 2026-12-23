@@ -2,10 +2,10 @@
   "name": "euro-nurture-website",
   "version": "1.0.0",
   "description": "",
-  "main": "server.mjs",
+  "main": "index.js",
   "scripts": {
     "test": "node --test test.mjs",
-    "start": "node --env-file-if-exists=.env server.mjs"
+    "start": "node --env-file-if-exists=.env index.js"
   },
   "keywords": [],
   "author": "",

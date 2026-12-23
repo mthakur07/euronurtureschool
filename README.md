@@ -19,6 +19,8 @@ Owners can manage admin and receptionist accounts. Admins manage receptionists. 
 
 ## Deployment
 
-Serve through an HTTPS reverse proxy to 127.0.0.1:3000 and set NODE_ENV=production for secure cookies. Run one app process. Configure per-client throttling and trusted proxy handling for the deployment. Sessions expire after one hour or process restart. The desk records the latest follow-up note and date. Staff review the dashboard for upcoming actions.
+On Hostinger, select Node.js 24, Express and `index.js` as the entry file. Use `NODE_ENV=production` and set `STAFF_HASH` for initial owner setup. The app accepts the Hostinger MySQL wizard's `DATABASE_URL` or a manually configured `MYSQL_URL`. It listens on the hosting platform's `PORT`.
+
+For a self-managed HTTPS reverse proxy on the same server, set `HOST=127.0.0.1` and `NODE_ENV=production` and point the proxy to the app port. Run one app process. Configure per-client throttling and trusted proxy handling for the deployment. Sessions expire after one hour or process restart. The desk records the latest follow-up note and date. Staff review the dashboard for upcoming actions.
 
 Review school recognition details, stock photos, the privacy notice, retention and database backups before handling real family data.
