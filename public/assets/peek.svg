@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+ <style>
+  .kid {transform-origin:74px 108px}
+  .eyes {transform-origin:74px 70px}
+  .wave {transform-origin:117px 98px}
+  @media (prefers-reduced-motion:no-preference) {
+   .kid {animation:peek 6s ease-in-out infinite}
+   .eyes {animation:blink 3s infinite}
+   .wave {animation:hello 6s ease-in-out infinite}
+   @keyframes peek {
+    0%,100% {transform:translateY(20px)}
+    14%,72% {transform:translateY(0) rotate(-4deg)}
+    83%,91% {transform:translateY(52px)}
+   }
+   @keyframes blink {0%,44%,50%,100% {transform:scaleY(1)} 47% {transform:scaleY(.06)}}
+   @keyframes hello {
+    0%,12%,65%,100% {transform:rotate(54deg)}
+    20%,35%,50% {transform:rotate(-12deg)}
+    27%,42%,57% {transform:rotate(17deg)}
+   }
+  }
+ </style>
+ <defs>
+  <clipPath id="edge"><path d="M0 0H160V108H0Z"/></clipPath>
+  <g id="eye">
+   <ellipse rx="7" ry="9" fill="white" stroke="none"/>
+   <ellipse rx="4.8" ry="6.5" fill="#322139" stroke="none"/>
+   <circle cx="1.5" cy="-3" r="1.9" fill="white" stroke="none"/>
+  </g>
+ </defs>
+ <g stroke="#362239" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="#f5b074">
+  <g clip-path="url(#edge)">
+   <g class="kid">
+    <g class="wave">
+     <path d="M110 109L118 82Q112 72 112 65Q113 59 119 65L121 67L119 53Q119 47 124 49L128 62L129 48Q132 43 135 49L135 62L140 51Q145 49 145 55L141 65Q151 56 151 64Q146 78 133 84L127 112Z"/>
+     <path d="M121 69Q131 68 130 76" fill="none" stroke="#c87250"/>
+     <path d="M102 114L112 87L136 94L130 118" fill="#ffc449"/>
+    </g>
+    <path d="M31 124Q31 90 72 91T115 124" fill="#ffc449"/>
+    <path d="M54 97L66 111L73 101L82 111L94 97" fill="white"/>
+    <circle cx="34" cy="74" r="10"/><circle cx="113" cy="74" r="10"/>
+    <rect x="34" y="28" width="79" height="74" rx="34"/>
+    <path fill="#38273c" d="M34 70Q20 53 32 37L23 35Q28 24 47 23Q40 16 45 11Q54 20 64 17Q84 6 98 21Q124 27 113 68L105 58L101 43Q87 57 65 51Q76 48 77 40Q60 54 43 51L39 66Z"/>
+    <path d="M42 35Q48 29 60 28M67 26Q79 20 87 25" stroke="#695069" fill="none" stroke-width="4"/>
+    <path d="M50 60Q55 56 62 59M85 59Q91 55 97 60" fill="none"/>
+    <g class="eyes"><use href="#eye" x="57" y="70"/><use href="#eye" x="90" y="70"/></g>
+    <g fill="#eb8465" stroke="none"><ellipse cx="47" cy="81" rx="7" ry="4"/><ellipse cx="100" cy="81" rx="7" ry="4"/></g>
+    <path d="M71 75Q68 79 74 79" stroke="#c87250" fill="none"/>
+    <path d="M62 84Q73 88 85 83Q76 104 62 84Z" fill="#61263d"/>
+    <path d="M68 90Q74 87 80 90Q75 95 68 90" fill="#ff8493" stroke="none"/>
+   </g>
+  </g>
+  <path d="M29 109Q28 100 38 100H46Q55 101 53 111Q50 117 45 113Q41 119 36 114Q29 116 29 109Z"/>
+  <path d="M36 114V108M45 113V107" stroke="#c87250" stroke-width="1.6"/>
+ </g>
+</svg>

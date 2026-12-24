@@ -21,3 +21,19 @@ button:disabled{opacity:.6}
 @media(max-width:800px){.hero>.container{grid-template-columns:1fr}.hero-content{padding:48px 0 0}.hero img{width:min(100%,420px);margin:auto}.hero .actions{flex-direction:row;gap:8px}.hero .btn{font-size:13px;padding:12px}.brand{min-width:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .hero>.container{grid-template-columns:repeat(2,minmax(0,1fr))}.hero img{min-width:0}@media(max-width:800px){.hero>.container{grid-template-columns:minmax(0,1fr)}}
+
+/* Leave room above the footer for the little visitor. */
+main:has(+ .footer) { padding-bottom: 100px; }
+main:has(+ .footer) > .banner:last-child { margin-bottom: -100px; padding-bottom: 124px; }
+.footer { position: relative; }
+.footer::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  transform: translate(-50%, 12px);
+  width: 160px;
+  height: 120px;
+  background: url("assets/peek.svg") center / contain no-repeat;
+  pointer-events: none;
+}
