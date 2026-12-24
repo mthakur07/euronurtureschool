@@ -273,7 +273,22 @@ export async function start(preview = false) {
   console.log('Temporary preview password',password)
   console.log('Use fictional data only. Data disappears on restart.')
  }
- const app = await createApp(preview,credential)
+ let app
+ try {
+  app = await createApp(preview,credential)
+ } catch (error) {
+  if (preview) throw error
+  console.error('Database unavailable. Serving public pages only.', error.code || error.message)
+  app = express()
+  app.use(helmet({contentSecurityPolicy:{directives:{
+   imgSrc:["'self'",'https://images.unsplash.com','data:'],
+   frameSrc:['https://www.google.com','https://maps.google.com'],
+   upgradeInsecureRequests:env.NODE_ENV === 'production' ? [] : null
+  }}}))
+  app.use('/api', (req,res) => res.set('Cache-Control','no-store').status(503).send('Online services temporarily unavailable'))
+  app.get('/staff.html', (req,res) => res.status(503).send('Staff sign-in is temporarily unavailable.'))
+  app.use(express.static(fileURLToPath(new URL('./public', import.meta.url))))
+ }
  const port = Number(env.PORT || 3000)
  const host = preview ? '127.0.0.1' : env.HOST || (env.NODE_ENV === 'production' ? '0.0.0.0' : '127.0.0.1')
  return app.listen(port,host,() => console.log('Listening on ' + host + ':' + port))
